@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatLoveshown - Transforming Lives</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-600:#2a7d46;
+  --brand-400:#3ebf6d;
+  --text-dark:#222;
+  --text-light:#fff;
+  --bg-light:#f8f9fa;
+  --transition:0.4s ease-in-out;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif;color:var(--text-dark);line-height:1.6;background:var(--bg-light);}
+.container{width:90%;max-width:1100px;margin:auto;}
+a{text-decoration:none;color:inherit;}
+header{background:var(--brand-600);padding:1rem 0;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,0.25);transition:var(--transition);}
+header .logo{font-size:1.7rem;font-weight:700;color:var(--text-light);}
+header nav ul{list-style:none;display:flex;gap:1rem;flex-wrap:wrap;}
+header nav ul li a{color:var(--text-light);font-weight:500;transition:var(--transition);}
+header nav ul li a.btn{background:var(--brand-400);padding:0.5rem 1rem;border-radius:5px;transition:var(--transition);}
+header nav ul li a.btn:hover{background:var(--brand-600);transform:scale(1.05);}
+section{padding:5rem 0;transition:var(--transition);}
+h1,h2,h3{margin-bottom:1rem;}
+p{margin-bottom:1rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+.card{background:#fff;padding:1.5rem;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);transition:var(--transition);}
+.card:hover{transform:translateY(-8px);box-shadow:0 10px 20px rgba(0,0,0,0.15);}
+button,input[type="number"],input[type="text"],input[type="email"],textarea{padding:0.8rem;border-radius:8px;border:1px solid #ccc;width:100%;transition:var(--transition);}
+button{background:var(--brand-400);color:#fff;border:none;cursor:pointer;transition:var(--transition);}
+button:hover{background:var(--brand-600);transform:scale(1.03);}
+footer{text-align:center;background:var(--brand-600);color:#fff;padding:1rem;margin-top:2rem;}
+.nav-link{cursor:pointer;}
+html{scroll-behavior:smooth;}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+.hamburger div{width:25px;height:3px;background:#fff;}
+@media(max-width:768px){
+  header nav ul{flex-direction:column;display:none;background:var(--brand-600);position:absolute;top:60px;left:0;width:100%;padding:1rem 0;}
+  header nav ul.show{display:flex;}
+  .hamburger{display:flex;}
+}
+.section-icon{font-size:2.2rem;margin-bottom:0.5rem;}
+
+/* Section backgrounds */
+#about{background:#e6f4ea;}
+#programs{background:#fff;}
+#impact{background:#f0f8ff;}
+#getinvolved{background:#fff;}
+#donate{background:#e6f4ea;}
+#blog{background:#fff;}
+#testimonials{background:#f0f8ff;}
+#contact{background:#fff;}
+
+/* Scroll Indicator */
+#scrollIndicator{position:fixed;top:0;left:0;width:0;height:5px;background:var(--brand-400);z-index:999;transition:width 0.2s ease-in-out;}
+
+/* Hero slider */
+.hero-slider{position:relative;overflow:hidden;height:450px;border-radius:12px;}
+.hero-slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease-in-out;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.2rem;text-align:center;background-size:cover;background-position:center;padding:0 2rem;}
+.hero-slide.active{opacity:1;}
+.hero-slide span{background:rgba(0,0,0,0.4);padding:1rem 1.5rem;border-radius:10px;}
+
+/* Animated cards */
+.card{opacity:0;transform:translateY(20px);}
+.card.visible{opacity:1;transform:translateY(0);}
+
+/* Testimonials styling */
+.testimonial-text{font-style:italic;color:#555;margin-bottom:0.5rem;}
+.testimonial-author{font-weight:700;color:var(--brand-600);}
+</style>
+</head>
+<body>
+
+<div id="scrollIndicator"></div>
+
+<header>
+<div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+  <a class="logo">GreatLoveshown</a>
+  <div class="hamburger" id="hamburger"><div></div><div></div><div></div></div>
+  <nav>
+    <ul id="nav-menu">
+      <li><a class="nav-link" href="#home">Home</a></li>
+      <li><a class="nav-link" href="#about">About</a></li>
+      <li><a class="nav-link" href="#programs">Programs</a></li>
+      <li><a class="nav-link" href="#impact">Impact</a></li>
+      <li><a class="nav-link" href="#getinvolved">Get Involved</a></li>
+      <li><a class="nav-link btn" href="#donate">Donate</a></li>
+      <li><a class="nav-link" href="#blog">Blog</a></li>
+      <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+      <li><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+</header>
+
+<!-- Hero Slider -->
+<section id="home" class="hero-slider">
+  <div class="hero-slide active" style="background-image:url('https://picsum.photos/1200/450?blur=1');"><span>Empowering Communities Through Education</span></div>
+  <div class="hero-slide" style="background-image:url('https://picsum.photos/1200/450?blur=2');"><span>Providing Clean Water and Sanitation</span></div>
+  <div class="hero-slide" style="background-image:url('https://picsum.photos/1200/450?blur=3');"><span>Supporting Families and Youth Programs</span></div>
+</section>
+
+<!-- About -->
+<section id="about">
+<div class="container">
+<h2>About GreatLoveshown</h2>
+<p>GreatLoveshown improves lives through education, water, and community programs.</p>
+<div class="grid">
+<div class="card"><div class="section-icon">ðŸŽ¯</div><h3>Mission</h3><p>Empowering communities with education and resources.</p></div>
+<div class="card"><div class="section-icon">ðŸŒ</div><h3>Vision</h3><p>A world where every child and community thrives.</p></div>
+<div class="card"><div class="section-icon">ðŸ¤</div><h3>Values</h3><p>Integrity, empowerment, and sustainability guide our work.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Programs -->
+<section id="programs">
+<div class="container">
+<h2>Our Programs</h2>
+<div class="grid">
+<div class="card"><img src="https://picsum.photos/400/200?random=1" alt=""><h3>Education</h3><p>Scholarships, supplies, and teacher training.</p></div>
+<div class="card"><img src="https://picsum.photos/400/200?random=2" alt=""><h3>Water & Sanitation</h3><p>Wells, hygiene education, and sanitation facilities.</p></div>
+<div class="card"><img src="https://picsum.photos/400/200?random=3" alt=""><h3>Community Empowerment</h3><p>Vocational training, small business support, and health awareness.</p></div>
+<div class="card"><img src="https://picsum.photos/400/200?random=4" alt=""><h3>Emergency Relief</h3><p>Immediate support in disaster and conflict areas.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Impact -->
+<section id="impact">
+<div class="container">
+<h2>Our Impact</h2>
+<div class="grid">
+<div class="card"><div class="section-icon">ðŸŽ“</div><h3>10,000+ Students Educated</h3></div>
+<div class="card"><div class="section-icon">ðŸ˜ï¸</div><h3>50+ Communities Served</h3></div>
+<div class="card"><div class="section-icon">ðŸ’ª</div><h3>5,000+ Families Empowered</h3></div>
+</div>
+</div>
+</section>
+
+<!-- Get Involved -->
+<section id="getinvolved">
+<div class="container">
+<h2>Get Involved</h2>
+<p>Volunteer, partner, or spread the word. Every contribution counts.</p>
+<ul>
+<li>Volunteer your time</li>
+<li>Donate resources</li>
+<li>Share our mission online</li>
+</ul>
+<a class="btn" href="#donate">Donate Now</a>
+</div>
+</section>
+
+<!-- Donate -->
+<section id="donate">
+<div class="container">
+<h2>Donate</h2>
+<form>
+<div class="grid">
+<div class="card">$10</div>
+<div class="card">$25</div>
+<div class="card">$50</div>
+<div class="card">$100</div>
+</div><br>
+<input type="number" placeholder="Other Amount"><br><br>
+<input type="text" placeholder="Full Name" required><br><br>
+<input type="email" placeholder="Email" required><br><br>
+<button>Donate</button>
+</form>
+</div>
+</section>
+
+<!-- Blog -->
+<section id="blog">
+<div class="container">
+<h2>Latest News</h2>
+<div class="grid">
+<div class="card"><img src="https://picsum.photos/400/200?random=5" alt=""><h3>Annual Education Report</h3><p>Programs impacted 2,000 students this year.</p></div>
+<div class="card"><img src="https://picsum.photos/400/200?random=6" alt=""><h3>New Community Well</h3><p>Clean water to 500 families.</p></div>
+<div class="card"><img src="https://picsum.photos/400/200?random=7" alt=""><h3>Volunteer Spotlight</h3><p>Meet John, coding teacher for local youth.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+<div class="container">
+<h2>Testimonials</h2>
+<div class="grid">
+<div class="card"><p class="testimonial-text">"GreatLoveshown changed my life by giving me access to education!"</p><span class="testimonial-author">- Jane, Student</span></div>
+<div class="card"><p class="testimonial-text">"Our community finally has clean water thanks to GreatLoveshown."</p><span class="testimonial-author">- David, Community Leader</span></div>
+<div class="card"><p class="testimonial-text">"Volunteering with GreatLoveshown has been a life-changing experience."</p><span class="testimonial-author">- Mary, Volunteer</span></div>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<div class="container">
+<h2>Contact Us</h2>
+<p>Email: aaronomaraaaron@yahoo.com | Phone: +256 789 376 707</p>
+<form>
+<input type="text" placeholder="Name" required><br><br>
+<input type="email" placeholder="Email" required><br><br>
+<textarea placeholder="Message" required></textarea><br><br>
+<button>Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>&copy; 2025 GreatLoveshown | All Rights Reserved</p>
+</div>
+</footer>
+
+<script>
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+hamburger.addEventListener('click',()=>{navMenu.classList.toggle('show');});
+
+// Scroll Indicator
+window.onscroll=function(){
+const winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+const height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+document.getElementById("scrollIndicator").style.width=(winScroll/height)*100+"%";
+};
+
+// Hero slider
+let slides=document.querySelectorAll('.hero-slide'); let current=0;
+setInterval(()=>{
+slides[current].classList.remove('active');
+current=(current+1)%slides.length;
+slides[current].classList.add('active');
+},5000);
+
+// Animate cards on scroll
+const cards=document.querySelectorAll('.card');
+function animateCards(){
+  const trigger=window.innerHeight*0.85;
+  cards.forEach(card=>{
+    const cardTop=card.getBoundingClientRect().top;
+    if(cardTop<trigger){card.classList.add('visible');}
+  });
+}
+window.addEventListener('scroll',animateCards);
+window.addEventListener('load',animateCards);
+</script>
+</body>
+</html>
